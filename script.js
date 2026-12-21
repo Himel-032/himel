@@ -50,8 +50,10 @@ for (let i = 0; i < testimonialsItem.length; i++) {
 }
 
 // add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
+if (modalCloseBtn && overlay && modalContainer) {
+  modalCloseBtn.addEventListener("click", testimonialsModalFunc);
+  overlay.addEventListener("click", testimonialsModalFunc);
+}
 
 
 
@@ -76,9 +78,11 @@ for (let i = 0; i < selectItems.length; i++) {
 }
 
 // filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
+let currentFilter = "all";
 
 const filterFunc = function (selectedValue) {
+  currentFilter = selectedValue;
+  const filterItems = document.querySelectorAll("[data-filter-item]");
 
   for (let i = 0; i < filterItems.length; i++) {
 
@@ -143,50 +147,73 @@ const pages = document.querySelectorAll("[data-page]");
 // add event to all nav link
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
+    const targetPage = this.textContent.trim().toLowerCase();
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
+    for (let j = 0; j < pages.length; j++) {
+      if (targetPage === pages[j].dataset.page) {
+        pages[j].classList.add("active");
         window.scrollTo(0, 0);
       } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
+        pages[j].classList.remove("active");
       }
     }
 
+    for (let j = 0; j < navigationLinks.length; j++) {
+      navigationLinks[j].classList.toggle("active", navigationLinks[j] === this);
+    }
   });
 }
 
 
-//NPM
-
-
-const npmUsername = "md_himel"; // replace with your actual username
-const container = document.getElementById("packages-container");
+// NPM Packages (rendered inside Portfolio under "NPM Packages")
+const npmUsername = "md_himel";
+const projectList = document.getElementById("project-list");
 
 async function fetchNpmPackages(username) {
-  const res = await fetch(`https://registry.npmjs.org/-/v1/search?text=author:${username}`);
-  const data = await res.json();
+  if (!projectList) return;
 
-  data.objects.forEach(pkg => {
-    const { name, description, links } = pkg.package;
-    let repoLink = "#";
-    if (links.repository) {
-      repoLink = links.repository.replace(/^git\+/, "").replace(/\.git$/, "");
-    }
-    const html = `
-      <div class="package-card">
-        <h3><a href="${links.npm}" target="_blank">${name}</a></h3>
-        <p>${description}</p>
-        <pre>npm install ${name}</pre>
-        <a href="${repoLink || '#'}" target="_blank">GitHub</a><br/>
-        <img src="https://img.shields.io/npm/v/${name}?color=blue" alt="npm version"/>
-        <img src="https://img.shields.io/npm/dw/${name}" alt="npm downloads"/>
-      </div>
-    `;
-    container.innerHTML += html;
-  });
+  try {
+    const res = await fetch(`https://registry.npmjs.org/-/v1/search?text=author:${username}`);
+    const data = await res.json();
+
+    data.objects.forEach(pkg => {
+      const { name, description, links } = pkg.package;
+      let repoLink = "";
+      if (links.repository) {
+        repoLink = links.repository.replace(/^git\+/, "").replace(/\.git$/, "");
+      }
+
+      const li = document.createElement("li");
+      li.className = "project-item";
+      li.setAttribute("data-filter-item", "");
+      li.setAttribute("data-category", "npm packages");
+
+      if (currentFilter === "all" || currentFilter === "npm packages") {
+        li.classList.add("active");
+      }
+
+      li.innerHTML = `
+        <div class="package-card">
+          <h3><a href="${links.npm}" target="_blank" rel="noopener noreferrer">${name}</a></h3>
+          <p class="package-desc">${description || "No description provided."}</p>
+          <pre>npm install ${name}</pre>
+          <div class="package-links">
+            <a href="${links.npm}" target="_blank" rel="noopener noreferrer">NPM</a>
+            ${repoLink ? `<a href="${repoLink}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
+          </div>
+          <div class="package-badges">
+            <img src="https://img.shields.io/npm/v/${name}?color=blue" alt="npm version" loading="lazy"/>
+            <img src="https://img.shields.io/npm/dw/${name}" alt="npm downloads" loading="lazy"/>
+          </div>
+          <p class="project-category">NPM Packages</p>
+        </div>
+      `;
+
+      projectList.appendChild(li);
+    });
+  } catch (err) {
+    console.error("Failed to fetch NPM packages:", err);
+  }
 }
 
 fetchNpmPackages(npmUsername);

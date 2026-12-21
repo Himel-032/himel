@@ -927,6 +927,13 @@ main {
     font-size: var(--fs-6);
     font-weight: var(--fw-300);
   }
+  .project-description {
+    margin: 6px 10px 0;
+    color: var(--light-gray);
+    font-size: var(--fs-7);
+    font-weight: var(--fw-300);
+    line-height: 1.5;
+  }
 
     /* # Blog  */
   .blog-posts { margin-bottom: 10px; }
@@ -1100,45 +1107,69 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 
-#packages-container {
-  display: grid;
-  gap: 1.5rem;
-  padding: 1rem;
-}
 .package-card {
-  padding: 1rem;
-  border: 1px solid black;
-  border-radius: 10px;
-  background-color: var(--eerie-black-1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid var(--jet);
+  border-radius: 16px;
+  background: var(--bg-gradient-jet);
+  box-shadow: var(--shadow-2);
+  transition: transform var(--transition-1), border-color var(--transition-1);
 }
-.package-card h3  {
+.package-card h3 {
   margin: 0;
- 
 }
 .package-card h3 a {
-  
-  color: var(--light-gray);
+  color: var(--white-2);
   text-decoration: none;
   margin-bottom: 10px;
+  font-size: var(--fs-4);
+  font-weight: var(--fw-500);
 }
-
 .package-card:hover > h3 a {
   color: var(--orange-yellow-crayola);
 }
-.package-card p {
+.package-card .package-desc {
   color: var(--light-gray-70);
-  margin-bottom: 10px;
+  font-size: var(--fs-6);
+  line-height: 1.5;
+  margin-bottom: 12px;
 }
 .package-card pre {
-  background: #eee;
-  padding: 5px;
-  border-radius: 5px;
+  background: var(--smoky-black);
+  color: var(--orange-yellow-crayola);
+  border: 1px solid var(--jet);
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: var(--fs-7);
+  overflow-x: auto;
+}
+.package-links {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.package-links a {
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-7);
+  text-decoration: underline;
+}
+.package-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 10px;
-  font-size: 1rem;
+}
+.package-card .project-category {
+  margin-left: 0;
+  margin-top: auto;
 }
 .package-card:hover {
-  transform: scale(1.05);
-  transition: 0.25s ease-in-out ;
+  transform: translateY(-3px);
+  border-color: var(--orange-yellow-crayola);
 }
 
 

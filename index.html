@@ -111,7 +111,7 @@
                     <button class="navbar-link" data-nav-link>Blog</button>
                 </li>
                 <li class="navbar-item">
-                    <button class="navbar-link" data-nav-link>NPM</button>
+                    <button class="navbar-link" data-nav-link>Achievements</button>
                 </li>
                 <li class="navbar-item">
                     <button class="navbar-link" data-nav-link>Contact</button>
@@ -124,14 +124,13 @@
                 <h2 class="h2 article-title">About me</h2>
             </header>
             <section class="about-text">
-                <p>
+<p>
                     Hi, I'm a final year Computer Science and Engineering undergraduate at Khulna University of Engineering and Technology(<a href="https://www.kuet.ac.bd" target="_blank" style="text-decoration: underline; color: #00BFFF; pointer-events: cursor; display: inline;"><i>KUET</i></a>), originally from Dhaka, Bangladesh.
                 </p>
-                <p>
-                    I'm passionate about building practical and user-friendly software solutions. I’ve developed several Android applications and websites, combining my technical skills with a focus on real-world impact.My interests lie in mobile and web development, and I enjoy solving complex problems through clean, efficient code. I'm always eager to learn new technologies, collaborate with others, and take on challenges that help me grow as a developer.
-                    
-                    I’m currently seeking opportunities to work on innovative projects and expand my experience in the tech industry.
-                </p>
+
+<p>My academic interests lie in Computer Security, Computer Networks, Anytime Neural Networks, and Trustworthy Artificial Intelligence. I am particularly interested in exploring research problems at the intersection of these fields, with a focus on developing reliable, secure, and privacy-preserving systems. I enjoy understanding complex technical challenges, exploring new ideas, and contributing to meaningful research. I aspire to pursue graduate studies and build a career in academia and research.</p>
+
+
             </section>
             <!--Service-->
             <section class="service">
@@ -139,12 +138,12 @@
                 <ul class="service-list">
                     <li class="service-item">
                         <div class="service-icon-box">
-                            <img src="images/icon-design.svg" alt="design icon" width="40">
+                            <img src="images/icon-design.svg" alt="research icon" width="40">
                         </div>
                         <div class="service-content-box">
-                            <h4 class="h4 service-item-title">Web design</h4>
+                            <h4 class="h4 service-item-title">Research</h4>
                             <p class="service-item-text">
-                                The most modern and high-quality design made at a professional level.
+                                Conducting research and exploring innovative solutions in computer science and emerging technologies.
                             </p>
                         </div>
                     </li>
@@ -398,13 +397,22 @@
                         <button class="active" data-filter-btn>All</button>
                     </li>
                     <li class="filter-item">
-                        <button data-filter-btn>Web design</button>
-                    </li>
-                    <li class="filter-item">
                         <button data-filter-btn>Applications</button>
                     </li>
                     <li class="filter-item">
                         <button data-filter-btn>Web development</button>
+                    </li>
+                    <li class="filter-item">
+                        <button data-filter-btn>System</button>
+                    </li>
+                    <li class="filter-item">
+                        <button data-filter-btn>Compiler</button>
+                    </li>
+                    <li class="filter-item">
+                        <button data-filter-btn>NLP</button>
+                    </li>
+                    <li class="filter-item">
+                        <button data-filter-btn>NPM Packages</button>
                     </li>
                 </ul>
 
@@ -420,17 +428,91 @@
                             <button data-select-item>All</button>
                         </li>
                         <li class="select-item">
-                            <button data-select-item>Web design</button>
-                        </li>
-                        <li class="select-item">
                             <button data-select-item>Applications</button>
                         </li>
                         <li class="select-item">
                             <button data-select-item>Web development</button>
                         </li>
+                        <li class="select-item">
+                            <button data-select-item>System</button>
+                        </li>
+                        <li class="select-item">
+                            <button data-select-item>Compiler</button>
+                        </li>
+                        <li class="select-item">
+                            <button data-select-item>NLP</button>
+                        </li>
+                        <li class="select-item">
+                            <button data-select-item>NPM Packages</button>
+                        </li>
                     </ul>
                 </div>
-                <ul class="project-list">
+                <ul class="project-list" id="project-list">
+                    <li class="project-item active" data-filter-item data-category="nlp">
+                        <a href="https://github.com/Himel-032/sarcasm-detection-type-explanation" target="_blank" rel="noopener noreferrer">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="images/sarcasm.jpeg" alt="Sarcasm Detection" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">Sarcasm Detection</h3>
+                            <p class="project-category">NLP</p>
+                            <p class="project-description">Three-stage RoBERTa & seq2seq sarcasm detector and classifier.</p>
+                        </a>
+                    </li>
+                    <li class="project-item active" data-filter-item data-category="compiler">
+                        <a href="https://github.com/Himel-032/Luminix" target="_blank" rel="noopener noreferrer">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="images/compiler.png" alt="Luminix Compiler Project" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">Luminix Compiler</h3>
+                            <p class="project-category">Compiler</p>
+                            <p class="project-description">Custom C-like language built with Flex & Bison.</p>
+                        </a>
+                    </li>
+                    <li class="project-item active" data-filter-item data-category="system">
+                        <a href="https://github.com/Himel-032/smart-garbage" target="_blank" rel="noopener noreferrer">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="images/smart-garbage.jpeg" alt="Smart Garbage Monitoring System" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">Smart Garbage Monitoring System</h3>
+                            <p class="project-category">System</p>
+                            <p class="project-description">ESP32 IoT bins, admin dashboard, and driver app.</p>
+                        </a>
+                    </li>
+                    <li class="project-item active" data-filter-item data-category="system">
+                        <a href="https://github.com/codernayeem/Sparrow" target="_blank" rel="noopener noreferrer">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="images/sparrow.jpeg" alt="Sparrow Social Media Platform" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">Sparrow - Social Media Platform</h3>
+                            <p class="project-category">System</p>
+                            <p class="project-description">MERN social app with real-time Socket.io chat.</p>
+                        </a>
+                    </li>
+                    <li class="project-item active" data-filter-item data-category="web development">
+                        <a href="https://github.com/Himel-032/Realstate-Management-System" target="_blank" rel="noopener noreferrer">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="images/real-estate.jpeg" alt="Real Estate Management System" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">Real Estate Management System</h3>
+                            <p class="project-category">Web development</p>
+                            <p class="project-description">Laravel property platform with Stripe & PayPal.</p>
+                        </a>
+                    </li>
                     <li class="project-item active" data-filter-item data-category="web development">
                         <a href="https://github.com/Himel-032/Coffee-shop-website" target="_blank">
                             <figure class="project-img">
@@ -441,6 +523,7 @@
                             </figure>
                             <h3 class="project-title">Buy me a coffee</h3>
                             <p class="project-category">Web development</p>
+                            <p class="project-description">Responsive coffee shop storefront website.</p>
                         </a>
                     </li>
                     <li class="project-item active" data-filter-item data-category="web development">
@@ -453,9 +536,10 @@
                             </figure>
                             <h3 class="project-title">Dragon-Monster-Game</h3>
                             <p class="project-category">Web development</p>
+                            <p class="project-description">Interactive browser-based RPG monster battle game.</p>
                         </a>
                     </li>
-                    <li class="project-item active" data-filter-item data-category="web design">
+                    <li class="project-item active" data-filter-item data-category="web development">
                         <a href="https://github.com/Himel-032/Rock_paper_scissors_game" target="_blank">
                             <figure class="project-img">
                                 <div class="project-item-icon-box">
@@ -464,7 +548,21 @@
                                 <img src="images/rock-paper-scissor.jpg" alt="rock paper scissors" loading="lazy">
                             </figure>
                             <h3 class="project-title">Rock-Paper-Scissors</h3>
-                            <p class="project-category">Web design</p>
+                            <p class="project-category">Web development</p>
+                            <p class="project-description">Classic Rock-Paper-Scissors web game.</p>
+                        </a>
+                    </li>
+                    <li class="project-item active" data-filter-item data-category="applications">
+                        <a href="https://github.com/Himel-032/Book_Library" target="_blank" rel="noopener noreferrer">
+                            <figure class="project-img">
+                                <div class="project-item-icon-box">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                                </div>
+                                <img src="images/book-lib.jpeg" alt="Book Library iOS App" loading="lazy">
+                            </figure>
+                            <h3 class="project-title">Book Library</h3>
+                            <p class="project-category">Applications</p>
+                            <p class="project-description">SwiftUI iOS book tracker with Firebase & Core Data.</p>
                         </a>
                     </li>
                     <li class="project-item active" data-filter-item data-category="applications">
@@ -477,9 +575,10 @@
                             </figure>
                             <h3 class="project-title">Book a bus ticket</h3>
                             <p class="project-category">Applications</p>
+                            <p class="project-description">Java desktop application for bus ticket booking.</p>
                         </a>
                     </li>
-                    <li class="project-item active" data-filter-item data-category="web design">
+                    <li class="project-item active" data-filter-item data-category="web development">
                         <a href="https://github.com/Himel-032/Portfolio_02" target="_blank">
                             <figure class="project-img">
                                 <div class="project-item-icon-box">
@@ -488,10 +587,11 @@
                                 <img src="images/portfolio.jpg" alt="Portfolio" loading="lazy">
                             </figure>
                             <h3 class="project-title">Portfolio</h3>
-                            <p class="project-category">Web design</p>
+                            <p class="project-category">Web development</p>
+                            <p class="project-description">Personal developer portfolio website template.</p>
                         </a>
                     </li>
-                    <li class="project-item active" data-filter-item data-category="web design">
+                    <li class="project-item active" data-filter-item data-category="web development">
                         <a href="https://github.com/Himel-032/Tic_Toc_Toe_Game" target="_blank">
                             <figure class="project-img">
                                 <div class="project-item-icon-box">
@@ -500,7 +600,8 @@
                                 <img src="images/tick-tock-toe.jpg" alt="tic toc toe" loading="lazy">
                             </figure>
                             <h3 class="project-title">Tic-Toc-Toe</h3>
-                            <p class="project-category">Web design</p>
+                            <p class="project-category">Web development</p>
+                            <p class="project-description">Interactive two-player Tic-Tac-Toe web game.</p>
                         </a>
                     </li>
                     <li class="project-item active" data-filter-item data-category="web development">
@@ -513,6 +614,7 @@
                             </figure>
                             <h3 class="project-title">My blog</h3>
                             <p class="project-category">Web development</p>
+                            <p class="project-description">Personal tech and programming articles site.</p>
                         </a>
                     </li>
                     <li class="project-item active" data-filter-item data-category="applications">
@@ -525,6 +627,7 @@
                             </figure>
                             <h3 class="project-title">To-do List</h3>
                             <p class="project-category">Applications</p>
+                            <p class="project-description">Simple task manager app for daily to-dos.</p>
                         </a>
                     </li>
                     
@@ -621,14 +724,47 @@
                 </ul>
             </section>
         </article>
-        <!--NPM-->
-        <article class="npm" data-page="npm">
+        <!--Achievements & Certificates-->
+        <article class="achievements" data-page="achievements">
             <header>
-                <h2 class="h2 article-title">
-                    NPM Packages
-                </h2>
+                <h2 class="h2 article-title">Achievements & Certificates</h2>
             </header>
-            <div id="packages-container"></div>
+
+            <section class="timeline">
+                <div class="title-wrapper">
+                    <div class="icon-box">
+                        <ion-icon name="ribbon-outline"></ion-icon>
+                    </div>
+                    <h3 class="h3">Certificates</h3>
+                </div>
+                <ol class="timeline-list">
+                    <li class="timeline-item">
+                        <h4 class="h4 timeline-item-title">Certificate Title</h4>
+                        <span>Issuer &bull; Year</span>
+                        <p class="timeline-text">
+                            Add details about your certification here.
+                        </p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="timeline">
+                <div class="title-wrapper">
+                    <div class="icon-box">
+                        <ion-icon name="trophy-outline"></ion-icon>
+                    </div>
+                    <h3 class="h3">Achievements</h3>
+                </div>
+                <ol class="timeline-list">
+                    <li class="timeline-item">
+                        <h4 class="h4 timeline-item-title">Achievement Title</h4>
+                        <span>Organization / Event &bull; Year</span>
+                        <p class="timeline-text">
+                            Add details about your award, competition rank, or milestone here.
+                        </p>
+                    </li>
+                </ol>
+            </section>
         </article>
 
         <!--contact-->
